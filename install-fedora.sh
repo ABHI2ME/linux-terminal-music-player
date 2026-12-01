@@ -32,6 +32,7 @@ cp -f "$SCRIPT_DIR"/share/stop-on-error.lua "$HOME/.local/share/music-player/"
 # 5. Create global symlinks
 sudo ln -sfn "$HOME/.local/bin/music" /usr/local/bin/music
 [[ -f "$HOME/.local/bin/ytv" ]] && sudo ln -sfn "$HOME/.local/bin/ytv" /usr/local/bin/ytv
+[[ -f "$HOME/.local/bin/music-export" ]] && sudo ln -sfn "$HOME/.local/bin/music-export" /usr/local/bin/music-export
 
 echo "=== INSTALLATION COMPLETE! Run: music ==="
 

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+if [[ "${1:-}" =~ ^[0-9]+$ ]]; then
+    yt-dlp -P "$HOME/Videos" -f "bv*[height<=$1]+ba/b[height<=$1]" --merge-output-format mp4 "$2"
+else
+    yt-dlp -P "$HOME/Videos" -f "bv*+ba/b" --merge-output-format mp4 "$1"
+fi
