@@ -10,6 +10,7 @@ sudo dnf install -y nano tmux cava mpv socat jq fzf python3 python3-pip curl unz
 if ! command -v deno >/dev/null 2>&1 && [[ ! -x "$HOME/.deno/bin/deno" ]]; then
   curl -fsSL https://deno.land/install.sh | sh -s -- -y
 fi
+[[ -x "$HOME/.deno/bin/deno" ]] && sudo ln -sfn "$HOME/.deno/bin/deno" /usr/local/bin/deno
 
 # 3. Create directories and Python virtual environments
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share/music-player/playlists" "$HOME/.config/music-player"
