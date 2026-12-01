@@ -34,3 +34,44 @@ sudo ln -sfn "$HOME/.local/bin/music" /usr/local/bin/music
 [[ -f "$HOME/.local/bin/ytv" ]] && sudo ln -sfn "$HOME/.local/bin/ytv" /usr/local/bin/ytv
 
 echo "=== INSTALLATION COMPLETE! Run: music ==="
+
+# Configure cava with 60 FPS, noncurses, and 8-stop green-to-red gradient
+mkdir -p "$HOME/.config/cava"
+cat <<'CAVA_EOF' > "$HOME/.config/cava/config"
+[general]
+framerate = 60
+autosens = 1
+overshoot = 10
+sensitivity = 70
+bars = 0
+bar_width = 2
+bar_spacing = 1
+
+[input]
+method = pulse
+source = auto
+
+[output]
+method = noncurses
+
+[color]
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '#59cc33'
+gradient_color_2 = '#80cc33'
+gradient_color_3 = '#a6cc33'
+gradient_color_4 = '#cccc33'
+gradient_color_5 = '#cca633'
+gradient_color_6 = '#cc8033'
+gradient_color_7 = '#cc5933'
+gradient_color_8 = '#cc3333'
+CAVA_EOF
+
+# Enable clickable panes and TrueColor passthrough in tmux
+touch "$HOME/.tmux.conf"
+grep -q 'set -g mouse on' "$HOME/.tmux.conf" || \
+    echo 'set -g mouse on' >> "$HOME/.tmux.conf"
+grep -q 'default-terminal "tmux-256color"' "$HOME/.tmux.conf" || \
+    echo 'set -g default-terminal "tmux-256color"' >> "$HOME/.tmux.conf"
+grep -q 'terminal-overrides ",xterm-256color:Tc"' "$HOME/.tmux.conf" || \
+    echo 'set -ga terminal-overrides ",xterm-256color:Tc"' >> "$HOME/.tmux.conf"
