@@ -4,7 +4,17 @@ set -euo pipefail
 echo "=== Installing Abhi Terminal Music Player (Fedora) ==="
 
 # 1. Install system dependencies
-sudo dnf install -y nano tmux cava mpv socat jq fzf python3 python3-pip curl unzip ffmpeg libnotify
+sudo dnf install -y nano tmux cava mpv socat jq fzf python3 python3-pip curl unzip libnotify
+
+# Enable RPM Fusion Free and switch from ffmpeg-free to full ffmpeg if needed
+if ! rpm -q rpmfusion-free-release >/dev/null 2>&1; then
+    sudo dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+fi
+if rpm -q ffmpeg-free >/dev/null 2>&1; then
+    sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
+else
+    sudo dnf install -y ffmpeg --allowerasing
+fi
 
 # 2. Install Deno (required by yt-dlp for YouTube JS challenges)
 if ! command -v deno >/dev/null 2>&1 && [[ ! -x "$HOME/.deno/bin/deno" ]]; then
