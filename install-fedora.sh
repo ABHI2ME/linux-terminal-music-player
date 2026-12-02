@@ -23,7 +23,7 @@ fi
 [[ -x "$HOME/.deno/bin/deno" ]] && sudo ln -sfn "$HOME/.deno/bin/deno" /usr/local/bin/deno
 
 # 3. Create directories and Python virtual environments
-mkdir -p "$HOME/.local/bin" "$HOME/.local/share/music-player/playlists" "$HOME/.config/music-player"
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/music-player/playlists" "$HOME/.config/music-player" "$HOME/.local/share/music-player/playlists" "$HOME/.local/share/music-player/youtube-exports" "$HOME/.config/music-player" "$HOME/Music" "$HOME/Videos"
 
 python3 -m venv "$HOME/.local/share/music-player/yt-dlp-venv"
 "$HOME/.local/share/music-player/yt-dlp-venv/bin/pip" install -U pip "yt-dlp[default]"
@@ -48,7 +48,7 @@ sudo ln -sfn "$HOME/.local/bin/music" /usr/local/bin/music
 echo "=== INSTALLATION COMPLETE! Run: music ==="
 
 # Configure cava with 60 FPS, noncurses, and 8-stop green-to-red gradient
-mkdir -p "$HOME/.config/cava"
+mkdir -p "$HOME/.config/cava" "$HOME/.local/share/music-player/playlists" "$HOME/.local/share/music-player/youtube-exports" "$HOME/.config/music-player" "$HOME/Music" "$HOME/Videos"
 cat <<'CAVA_EOF' > "$HOME/.config/cava/config"
 [general]
 framerate = 60
