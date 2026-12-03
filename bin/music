@@ -16,30 +16,37 @@ if [[ -n "$*" ]]; then
 
     mpv --no-video --idle=yes \
         --script="$HOME/.local/share/music-player/stop-on-error.lua" \
-        --script-opts=ytdl_hook-ytdl_path="$YTDLP_BIN",ytdl_hook-all_formats=no,ytdl_hook-try_ytdl_first=yes \
-        --ytdl-raw-options=force-ipv4=,sub-langs=^ \
+        --script-opts=ytdl_hook-ytdl_path="$YTDLP_BIN" \
         --log-file=/tmp/abhi-mpv-debug.log \
+        --ytdl-raw-options-append=extractor-args=youtube:player_client=web_embedded,web \
+        --ytdl-raw-options-append=verbose= \
         --input-ipc-server=/tmp/abhi-music.sock \
         "$url" > /tmp/abhi-mpv.log 2>&1 &
 else
     mpv --no-video --idle=yes \
         --script="$HOME/.local/share/music-player/stop-on-error.lua" \
-        --script-opts=ytdl_hook-ytdl_path="$YTDLP_BIN",ytdl_hook-all_formats=no,ytdl_hook-try_ytdl_first=yes \
-        --ytdl-raw-options=force-ipv4=,sub-langs=^ \
+        --script-opts=ytdl_hook-ytdl_path="$YTDLP_BIN" \
         --log-file=/tmp/abhi-mpv-debug.log \
+        --ytdl-raw-options-append=extractor-args=youtube:player_client=web_embedded,web \
+        --ytdl-raw-options-append=verbose= \
         --input-ipc-server=/tmp/abhi-music.sock \
         > /tmp/abhi-mpv.log 2>&1 &
 fi
 
 sleep 1
-exec tmux new-session "$HOME/.local/bin/music-control" \; \
-    set-option -g destroy-unattached on \; \
-    set-option -g default-terminal "tmux-256color" \; \
-    set-option -ga terminal-overrides ",xterm-256color:Tc" \; \
-    set-option -g mouse on \; \
-    unbind-key -T root WheelUpPane \; \
-    unbind-key -T root WheelDownPane \; \
-    split-window -v 'TERM=xterm-256color COLORTERM=truecolor cava' \; \
+
+TMUX_CONF="/tmp/abhi-music-tmux.conf"
+cat <<'TMUX_EOF' > "$TMUX_CONF"
+set-option -g destroy-unattached on
+set-option -g default-terminal "tmux-256color"
+set-option -ga terminal-overrides ",xterm-256color:Tc"
+set-option -g mouse on
+unbind-key -T root WheelUpPane
+unbind-key -T root WheelDownPane
+TMUX_EOF
+
+tmux -f "$TMUX_CONF" new-session "$HOME/.local/bin/music-control" \; \
+    split-window -v 'cava' \; \
     set-option -w main-pane-height 23% \; \
     select-layout main-horizontal \; \
     set-hook -w window-resized 'select-layout main-horizontal' \; \
